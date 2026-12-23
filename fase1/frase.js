@@ -20,6 +20,34 @@ export const ESTILOS = {
     sombra: { cor: '0,0,0', opacidade: 0.45, desfoque: 9, dy: 3 },
     alinhamento: 'centro', largura_max: 0.50, largura_longa: 0.68, centro_y: 0.55, max_linhas: 5,
   },
+  // LC Serif = Source Serif 4 fixada em peso 430 e tamanho óptico 20
+  caixa: {
+    id: 'caixa', nome: 'Caixa branca',
+    familia: 'LC Serif', peso: 400,
+    tamanho: 47, entrelinha: 1.16, espacamento: 0, engrossar: 0,
+    cor: '#141414',
+    caixa: { cor: '#ffffff', x: 0.40, topo: 0.50, base: 0.42 },
+    alinhamento: 'esquerda', largura_max: 0.74, centro_y: 0.55, max_linhas: 4,
+  },
+  contorno: {
+    id: 'contorno', nome: 'Contorno',
+    familia: 'Instrument Serif', peso: 400,
+    tamanho: 76, entrelinha: 0.95, espacamento: -1.5, engrossar: 1.3,
+    cor: '#ffffff',
+    contorno: { cor: '#191919', largura: 3 },
+    sombra: { cor: '0,0,0', opacidade: 0.25, desfoque: 6, dy: 2 },
+    alinhamento: 'centro', largura_max: 0.77, centro_y: 0.60, max_linhas: 4,
+  },
+  // LC Sans = TikTok Sans fixada em peso 800
+  classico: {
+    id: 'classico', nome: 'Clássico',
+    familia: 'LC Sans', peso: 800,
+    tamanho: 54, entrelinha: 1.16, espacamento: -1.5, engrossar: 0,
+    cor: '#ffffff',
+    contorno: { cor: '#0f0f0f', largura: 2.5 },
+    sombra: { cor: '0,0,0', opacidade: 0.30, desfoque: 5, dy: 2 },
+    alinhamento: 'centro', largura_max: 0.78, centro_y: 0.663, max_linhas: 5,
+  },
 };
 
 const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;

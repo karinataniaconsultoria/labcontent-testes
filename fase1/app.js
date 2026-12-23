@@ -1,8 +1,7 @@
 import { abrir, quadro, editar, suportaEdicao } from './editor.js';
-import { desenharCamada, carregarFontes } from './frase.js';
+import { desenharCamada, carregarFontes, ESTILOS } from './frase.js?v=2';
 
 const $ = (id) => document.getElementById(id);
-const ESTILO = 'delicado';
 const LARG_PREVIA = 540;
 
 const ua = navigator.userAgent;
@@ -15,6 +14,7 @@ const estado = {
   inicio: 0,
   len: 8,
   posicao: 'meio',
+  estilo: 'delicado',
   audio: 'sem_som',
   resultado: null,
   cancelar: false,
@@ -85,7 +85,13 @@ if (!suportaEdicao()) {
     + (ehIOS ? 'Atualize o iPhone (Ajustes › Geral › Atualização de Software) e use o Safari.' : 'Use o Chrome atualizado.');
 }
 desenharRelatorio();
-carregarFontes().catch(() => log('aviso: a fonte do estilo não carregou'));
+carregarFontes().catch(() => log('aviso: a fonte do estilo não carregou')).then(desenharFrase);
+for (const e of Object.values(ESTILOS)) $('estilo').add(new Option(e.nome, e.id));
+$('estilo').value = estado.estilo;
+$('estilo').addEventListener('change', (ev) => {
+  estado.estilo = ev.target.value;
+  desenharFrase();
+});
 
 $('arquivo').addEventListener('change', async (ev) => {
   const arquivo = ev.target.files?.[0];
@@ -165,7 +171,7 @@ async function pedirQuadro() {
 }
 
 function desenharFrase() {
-  const camada = desenharCamada($('frase').value, ESTILO, LARG_PREVIA, estado.posicao);
+  const camada = desenharCamada($('frase').value, estado.estilo, LARG_PREVIA, estado.posicao);
   const ctx = $('previaFrase').getContext('2d');
   ctx.clearRect(0, 0, LARG_PREVIA, LARG_PREVIA * 16 / 9);
   ctx.drawImage(camada, 0, 0);
@@ -253,9 +259,9 @@ $('gerar').addEventListener('click', async () => {
   await manterTelaAcesa(true);
   const inicio = estado.inicio;
   const fim = Math.min(estado.duracao, inicio + estado.len);
-  const camada = desenharCamada($('frase').value, ESTILO, 1080, estado.posicao);
+  const camada = desenharCamada($('frase').value, estado.estilo, 1080, estado.posicao);
   const t0 = performance.now();
-  log(`Edição: trecho ${seg(inicio)} a ${seg(fim)} · Delicado · ${estado.posicao} · ${estado.audio === 'original' ? 'som original' : 'sem som'}`);
+  log(`Edição: trecho ${seg(inicio)} a ${seg(fim)} · ${ESTILOS[estado.estilo].nome} · ${estado.posicao} · ${estado.audio === 'original' ? 'som original' : 'sem som'}`);
   try {
     const r = await editar(estado.aberto, {
       inicio, fim, camada,
